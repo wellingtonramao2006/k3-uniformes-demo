@@ -1,0 +1,7 @@
+node_modules/
+Studio/studio.js
+Studio/K3-Studio.html
+Studio/K3-Studio-Offline.html
+Studio/evidence/
+.env
+*.log

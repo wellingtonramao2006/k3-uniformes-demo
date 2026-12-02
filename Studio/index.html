@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estúdio de Uniformes · Camiseta esportiva</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><div class="brand"><img id="brand" width="51" height="47" alt="Estúdio de Uniformes"><span></span><strong>STUDIO</strong></div><div class="mast-actions"><button id="undo" title="Desfazer (Ctrl+Z)">↶ <span>Desfazer</span></button><button id="redo" title="Refazer (Ctrl+Shift+Z)">↷ <span>Refazer</span></button><button id="save" class="save">Salvar localmente</button></div></div></header>
+<main>
+ <div class="intro"><div><p class="category">Uniformes / Personalização</p><h1>Camiseta esportiva<span>.</span></h1></div><p class="intro-note">Modelo conceitual de manga curta</p></div>
+ <div class="workspace">
+  <section class="viewer" aria-label="Visualização da camiseta">
+   <div class="stage-top"><span id="view-label">Frente</span><button id="detail" aria-pressed="false">⌖ <span>Detalhe</span></button></div>
+   <div id="stage" class="stage" tabindex="0" aria-label="Área da camiseta. Use as setas para mover a imagem ampliada.">
+    <canvas id="product" role="img" aria-label="Camiseta personalizada"></canvas>
+   </div>
+   <div class="viewer-bar"><div id="views" role="group" aria-label="Perspectiva"></div><div class="zoom" role="group" aria-label="Ampliação"><button id="minus" aria-label="Diminuir zoom">−</button><button id="fit" aria-label="Restaurar enquadramento">100%</button><button id="plus" aria-label="Aumentar zoom">+</button></div></div>
+  </section>
+  <aside class="tools" aria-label="Personalização">
+   <div class="tools-title"><h2>Personalização</h2><button id="reset" class="quiet">Redefinir</button></div>
+   <details open><summary>Cores <small>Corpo e acabamentos</small></summary><div class="inside">
+    <div id="zones" class="zone-tabs" role="group" aria-label="Área de cor"></div>
+    <div class="color-row"><div class="samples" id="samples" role="group" aria-label="Paleta da demonstração"></div><label class="hex">HEX<input id="hex" maxlength="7" placeholder="#171719" spellcheck="false"></label></div>
+   </div></details>
+   <details open><summary>Estampa <small id="pattern-name"></small></summary><div class="inside patterns" id="patterns" role="group" aria-label="Estampas"></div></details>
+   <details open><summary>Nome e número</summary><div class="inside fields"><label>Nome<input id="name" maxlength="16" placeholder="Nome do time"></label><label>Número<input id="number" maxlength="2" inputmode="numeric"></label><label class="full">Fonte<select id="font"></select></label></div></details>
+   <details><summary>Escudo <small id="crest-label">Escudo de demonstração</small></summary><div class="inside fields">
+    <label class="full">Imagem em PNG, JPG ou WebP<input id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <label class="full">Posição<select id="position"><option value="left">Peito esquerdo</option><option value="right">Peito direito</option><option value="center">Centro</option></select></label>
+    <div id="sliders" class="full sliders"></div><button class="full quiet" id="remove">Restaurar escudo de demonstração</button>
+   </div></details>
+   <div class="checkout"><button id="download">Baixar PNG ↓</button><a id="quote" data-quote-phone="" class="primary" target="_blank" rel="noopener noreferrer">Pedir orçamento ↗</a></div>
+   <p class="status" role="status" id="status"></p>
+  </aside>
+ </div>
+</main>
+<!-- STUDIO_SCRIPT -->
+</body>
+</html>

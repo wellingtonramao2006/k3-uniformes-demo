@@ -1,0 +1,7 @@
+{
+  "name": "k3-studio",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {"build": "node build.cjs", "test": "node test.cjs"},
+  "devDependencies": {"esbuild": "0.28.2", "playwright": "1.65.1"}
+}

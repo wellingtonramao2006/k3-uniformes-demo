@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path');
+const esbuild=require('esbuild');
+const root=__dirname,save=(name,data)=>fs.writeFileSync(path.join(root,name),data),read=(name)=>fs.readFileSync(path.join(root,name),'utf8');
+const css=read('studio.css'),source=read('index.html');
+const data=(file,mime)=>'data:'+mime+';base64,'+fs.readFileSync(path.join(root,'assets',file)).toString('base64');
+const script=esbuild.buildSync({absWorkingDir:root,entryPoints:['src/ui.js'],bundle:true,format:'iife',minify:true,write:false}).outputFiles[0].text;
+save('studio.js',script);
+save('K3-Studio.html',source.replace('<!-- STUDIO_SCRIPT -->','<script src="studio.js"></script>'));
+const plates={front:data('frente.svg','image/svg+xml'),back:data('costas.svg','image/svg+xml'),angle:data('tres-quartos.svg','image/svg+xml'),logo:data('logo.svg','image/svg+xml')};
+const offlineCss=css.replaceAll(/assets\/(Barlow(?:Condensed)?\.woff2)/g,(_,file)=>data(file,'font/woff2'));
+save('K3-Studio-Offline.html',source.replace('<link rel="stylesheet" href="studio.css">',()=>'<style>'+offlineCss+'</style>').replace('<!-- STUDIO_SCRIPT -->',()=>'<script>window.STUDIO_ASSETS='+JSON.stringify(plates)+';'+script+'</script>'));
